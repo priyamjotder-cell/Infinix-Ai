@@ -1,0 +1,55 @@
+
+package com.priyam.aiassistant
+
+import android.content.Intent
+import android.net.Uri
+import android.speech.tts.TextToSpeech
+import java.util.Locale
+
+class PriyamAI {
+
+    fun executeCommand(command: String) {
+        val text = command.lowercase(Locale.ROOT)
+
+        when {
+            "youtube" in text || "ইউটিউব" in text ->
+                openApp("com.google.android.youtube",
+                    "https://youtube.com")
+
+            "facebook" in text || "ফেসবুক" in text ->
+                openApp("com.facebook.katana",
+                    "https://facebook.com")
+
+            "whatsapp" in text || "হোয়াটসঅ্যাপ" in text ->
+                openApp("com.whatsapp",
+                    "https://whatsapp.com")
+
+            "search" in text || "সার্চ" in text ->
+                searchGoogle(command)
+        }
+    }
+
+    private fun openApp(packageName: String, url: String) {
+        // MainActivity থেকে packageManager ও startActivity ব্যবহার করতে হবে
+    }
+
+    private fun searchGoogle(query: String) {
+        // Google Search Intent এখানে যুক্ত করতে হবে
+    }
+}
+
+fun showTypingAnimation(status: TextView) {
+    status.text = "PRIYAM AI is typing..."
+}
+
+fun showSearchingAnimation(status: TextView) {
+    status.text = "🔎 Searching..."
+}
+
+fun showListeningAnimation(status: TextView) {
+    status.text = "🎙 Listening..."
+}
+
+fun showReadyAnimation(status: TextView) {
+    status.text = "✨ PRIYAM AI Ready"
+}
